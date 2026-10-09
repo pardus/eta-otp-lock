@@ -2,3 +2,5 @@
 
 %:
 	dh $@ --buildsystem=meson
+dh_override_fixperms:
+	:
