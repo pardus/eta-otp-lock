@@ -1,0 +1,3 @@
+#!/bin/sh
+chmod 4755 /usr/libexec/eta-totp-helper
+chown root:root /usr/libexec/eta-totp-helper

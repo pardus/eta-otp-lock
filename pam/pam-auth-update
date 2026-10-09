@@ -5,4 +5,4 @@ Priority: 999
 Session-Type: Additional
 Session-Interactive-Only: yes
 Auth:
-	sufficient       pam_python.so /usr/libexec/pam_otp.py
+	sufficient       pam_totp.so
