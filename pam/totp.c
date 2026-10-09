@@ -151,7 +151,7 @@ static int verify_request(const char *user, const char *token) {
 }
 
 int main(int argc, char *argv[]) {
-    if (argc < 3) {
+    if (argc < 2) {
         syslog(LOG_ERR, "wrong arguments: %d",argc);
         return 1;
     }
@@ -160,5 +160,7 @@ int main(int argc, char *argv[]) {
         syslog(LOG_ERR, "setuid failed: suid missing or permission denied. %d", uid);
         return 1;
     }
-    return verify_request(argv[1], argv[2]);
+    char pass[6];
+    read(STDIN_FILENO, pass, 6);
+    return verify_request(argv[1], pass);
 }
