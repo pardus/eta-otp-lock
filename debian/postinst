@@ -2,3 +2,4 @@
 if ! dpkg-statoverride --list /usr/libexec/eta-totp-helper >/dev/null ; then
     dpkg-statoverride  --add root root 4755 /usr/libexec/eta-totp-helper
 fi
+pam-auth-update --enable totp || true
