@@ -1,5 +1,17 @@
 #!/bin/bash
-if ! dpkg-statoverride --list /usr/libexec/eta-totp-helper >/dev/null ; then
-    dpkg-statoverride  --add root root 4755 /usr/libexec/eta-totp-helper
-fi
+set -e
+case "$1" in
+  purge)
+    if dpkg-statoverride --list /usr/libexec/eta-totp-helper >/dev/null 2>&1; then
+        dpkg-statoverride --remove /usr/libexec/eta-totp-helper
+    fi
+    ;;
+  configure)
+    if ! dpkg-statoverride --list /usr/libexec/eta-totp-helper >/dev/null 2>&1; then
+      dpkg-statoverride --update --add root root 4755 /usr/libexec/eta-totp-helper
+    fi
+    ;;
+  *)
+    ;;
+esac
 pam-auth-update --enable totp || true
