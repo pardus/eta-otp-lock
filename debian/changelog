@@ -1,3 +1,15 @@
+eta-otp-lock (2.0.0) unstable; urgency=medium
+
+  [ Ali Riza KESKIN ]
+  * pam: rewrite in C
+  * change architecture
+  * send totp pin to helper using stdio pipe
+  * fix suid helper permission
+  * pam auth update
+  * postinstall: add configure - purge rules
+
+ -- Fatih Altun <fatih.altun@pardus.org.tr>  Mon, 19 Oct 2026 13:12:49 +0300
+
 eta-otp-lock (1.0.5) unstable; urgency=medium
 
   [ Ali Riza KESKIN ]
